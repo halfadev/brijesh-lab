@@ -1,5 +1,7 @@
 # Video visual specification
 
+For a new video or companion figure, use the [current visual language](DESIGN-LANGUAGE.md) and the existing article’s evidence. The canvas and editing guidance below applies to production as well as website playback.
+
 ## Canvas
 
 - Standard horizontal frame: 1920 × 1080

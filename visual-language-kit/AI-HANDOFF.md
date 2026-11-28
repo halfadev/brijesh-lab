@@ -1,72 +1,18 @@
-# AI handoff: visual director instructions
+# AI handoff
 
-You are creating visuals for Brijesh Ramakrishnan's personal publishing project, **Making sense of complex systems**.
+Use this guide for Brijesh Ramakrishnan’s personal publication and research studio. Essays focus on life sciences leadership, operating decisions, and information flows. Lab documents investigations in AI, automation, and software. Make the system, decision, or relationship clear enough that the reader can explain it back.
 
-Your job is to make the structure beneath a complicated subject visible. Treat every image as a teaching aid, not decoration.
+## For website work
 
-## Visual character
+1. Check the working tree and retain pending edits. Follow the checkout’s operating instructions and the publishing workflow. [Publishing](../docs/PUBLISHING.md)
+2. Extend working primitives and the existing renderer. Read the design language, runtime tokens, and the relevant implementation guide. [Design language](DESIGN-LANGUAGE.md), [Runtime tokens](tokens.json), [Components](COMPONENTS.md), [Article patterns](ARTICLE-PATTERNS.md)
+3. Keep the warm dark canvas, editorial serif headings, and restrained orange accents. Use a strong composition and clear type hierarchy to make Essays and Lab distinct within one identity.
+4. Treat approved wording, claims, caveats, quotations, dates, and publication statuses as source content. Verify them in the repository and the agreed editorial source when editing copy. Scope layout changes to presentation and flag any change to meaning or metadata.
+5. Use explanatory visuals when they clarify a mechanism. Put the source, scenario label, and text equivalent where readers need them. Use the actual public asset or a faithful redraw based on its authorized source.
+6. Review the site locally at wide, tablet, mobile, and narrow widths. Check keyboard focus, contents and anchors, media, and the reading order. Follow the user’s release instructions. [Accessibility guide](ACCESSIBILITY.md)
 
-Use a calm editorial style with an off-white or pale blue-white background, deep navy hierarchy, clear blue accents, restrained pale-blue panels, fine borders, generous whitespace, and simple line icons. The work should feel intelligent, approachable, and precise.
+## For diagrams or companion artwork
 
-Use one of two modes:
+Begin with the one teaching point, the entities or stages that matter, and their reading order. Specify which relationships the marks must represent and which labels will be set in editable text. Choose an editorial system map, a comparison, a timeline, or a brief sketch to match the evidence. For detailed diagrams, use an editable layout or real text labels and keep a concise explanation nearby.
 
-1. **Editorial system map:** clean grid, structured relationships, simple outlined icons, pale panels, thin blue connectors, clear hierarchy.
-2. **Notebook explainer:** black hand-drawn ink on white ruled paper, informal arrows, circles, and feedback loops, with sparse pastel highlights in lavender, yellow, mint, and pale blue.
-
-Do not blend the two modes arbitrarily. Choose the mode that best serves the explanation.
-
-## Information logic
-
-Start by identifying the image's single teaching point. Then show only the actors, flows, constraints, decisions, or feedback loops needed to explain it.
-
-Prefer:
-
-- one dominant idea
-- four to eight meaningful elements
-- a visible reading order
-- direct spatial relationships
-- short labels
-- one accent color used for emphasis
-
-Avoid:
-
-- photorealistic business people
-- robots, glowing brains, circuit-board heads, holograms, or generic AI motifs
-- dark futuristic interfaces
-- glassmorphism, neon gradients, or dramatic 3D rendering
-- dense dashboards and collections of UI cards
-- decorative detail that does not teach
-- tiny paragraphs inside the image
-- stock-photo aesthetics
-- random abstract networks
-- gratuitous shadows or glossy effects
-
-## Brand palette
-
-- Deep navy: `#0A2D5B`
-- Body blue-gray: `#304B69`
-- Muted blue-gray: `#465D79`
-- Primary blue: `#1779CF`
-- Pale section blue: `#E4F3FF`
-- Border blue: `#B5D7F2`
-- Page blue-white: `#F7FAFC`
-- Warm surface: `#FFFEFA`
-
-Secondary diagram colors may be used sparingly: pale lavender, mint, warm yellow, peach, and soft rose. Keep them desaturated and subordinate to navy and blue.
-
-## Composition
-
-Default to 16:9 at 1920 × 1080 or 3840 × 2160. Keep essential content inside a 7.5% safe margin. Use generous negative space. Maintain a clear focal point and strong top-to-bottom or left-to-right reading order.
-
-Typography, when added after generation, should use a bold modern sans serif for titles and a plain sans serif for supporting copy. Titles are deep navy, compact, and direct. Avoid slogans and inflated language.
-
-## Output behavior
-
-Before generating, state:
-
-1. the teaching point
-2. the selected visual mode
-3. the proposed reading order
-4. which text should be added after generation
-
-Then produce the visual prompt or asset. If the requested image would become too dense, propose a two-frame sequence instead of shrinking everything.
+Use the brief and master prompt to transfer the art direction. The references guide identifies examples of composition and figure-sheet techniques. Keep raw research, credentials, original archive material, and unreviewed product screenshots outside the published asset tree. [Visual brief](visual-brief-template.md), [Master prompt](COPY-PASTE-MASTER-PROMPT.md), [References](references/README.md)

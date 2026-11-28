@@ -1,6 +1,7 @@
 import { marked } from "marked";
 import { parse as parseYaml } from "yaml";
 import generatedContent from "./generated-content.json";
+import { withArticleContents, type ArticleContentsItem } from "./article-contents";
 
 export type ContentSection = "learn" | "lab";
 export type ContentType = "course" | "lesson" | "lab";
@@ -10,10 +11,11 @@ export type EntryFrontmatter = {
   title: string; slug: string; type: ContentType; dek: string; date: string;
   status: ContentStatus; tags: string[]; featured: boolean; category?: string;
   course?: string; module?: string; youtubeId?: string; duration?: string;
-  previous?: string; next?: string; objective?: string;
+  previous?: string; next?: string; objective?: string; thumbnail?: string;
+  listed: boolean;
 };
 export type EntrySummary = EntryFrontmatter & { section: ContentSection; route: string; draft: boolean };
-export type Entry = EntrySummary & { source: string; html: string };
+export type Entry = EntrySummary & { source: string; html: string; contents: ArticleContentsItem[] };
 
 type GeneratedContentFile = { path: string; raw: string };
 const contentFiles = generatedContent as GeneratedContentFile[];
@@ -72,12 +74,13 @@ function renderEmbeddedComponents(source: string): string {
       const width = numberAttribute("width", 1600);
       const height = numberAttribute("height", 900);
 
-      return `<figure class="ui-media-block ui-infographic"><a href="${escapeHtml(src)}" target="_blank" rel="noreferrer" aria-label="Open full-size image"><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" /></a>${caption ? `<figcaption class="ui-image-caption">${escapeHtml(caption)}</figcaption>` : ""}</figure>`;
+      return `<figure class="ui-media-block ui-infographic"><a href="${escapeHtml(src)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(`Open full-size image: ${alt}`)}"><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async" /></a>${caption ? `<figcaption class="ui-image-caption">${escapeHtml(caption)}</figcaption>` : ""}</figure>`;
     });
 }
 
 function routeFor(section: ContentSection, slug: string, course?: string, type?: ContentType) {
   if (type === "course") return `/learn/${slug}`;
+  if (section === "learn" && ["01-industry-map", "a-file-can-arrive-without-the-data-arriving"].includes(slug)) return `/essays/${slug}`;
   if (section === "learn") return `/learn/${course}/${slug}`;
   return `/${section}/${slug}`;
 }
@@ -97,12 +100,14 @@ function readFile(section: ContentSection, filePath: string, raw: string): Entry
     section, slug, type, title: String(data.title), dek: String(data.dek ?? ""),
     date: normalizeDate(data.date), status,
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [], featured: Boolean(data.featured),
+    listed: data.listed !== false,
     category: normalizeString(data.category), course, module: normalizeString(data.module),
     youtubeId: normalizeString(data.youtubeId), duration: normalizeString(data.duration),
     previous: normalizeString(data.previous), next: normalizeString(data.next),
-    objective: normalizeString(data.objective), route: routeFor(section, slug, course, type),
+    objective: normalizeString(data.objective), thumbnail: normalizeString(data.thumbnail),
+    route: routeFor(section, slug, course, type),
     draft: status === "draft", source: content,
-    html: marked.parse(renderEmbeddedComponents(content), { async: false }) as string,
+    ...withArticleContents(marked.parse(renderEmbeddedComponents(content), { async: false }) as string),
   };
 }
 export function getAllContent(): Entry[] {
@@ -120,6 +125,9 @@ export function getEntries(section: ContentSection, includeDrafts = process.env.
 }
 export function getPublishedEntries(): EntrySummary[] {
   return getAllContent().filter((entry) => entry.type !== "course" && entry.status === "published").sort(newestFirst);
+}
+export function getListedEntries(): EntrySummary[] {
+  return [...getPublishedEntries().filter((entry) => entry.listed), ...standaloneEssays];
 }
 export function getFeaturedEntries(limit = 4): EntrySummary[] {
   return getPublishedEntries().filter((entry) => entry.featured).slice(0, limit);
@@ -154,4 +162,17 @@ export function formatMonthYear(isoDate: string): string {
   const [year, month] = isoDate.split("-").map(Number);
   if (!year || !month) return isoDate;
   return new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString("en-US", { year: "numeric", month: "long", timeZone: "UTC" });
+}
+
+// Standalone TSX essays share discovery with content entries without duplicating pages.
+// No publication date is assigned where the existing article has none.
+const standaloneEssays: EntrySummary[] = [
+  { title: "Four-wall visibility vs network visibility", slug: "four-wall-vs-network-visibility", dek: "How to coordinate work and information across outsourced supply partners.", thumbnail: "/images/thumbnails/pharmaceutical-industry-thumbnail.png" },
+  { title: "One medicine, five systems of record", slug: "one-medicine-five-systems", dek: "How commercial, inventory, traceability, partner, and care records answer different questions.", thumbnail: "/images/one-medicine-five-systems.png" },
+].map((essay) => ({ ...essay, section: "learn", type: "lesson", route: `/essays/${essay.slug}`, status: "published", listed: true, featured: false, date: "", tags: ["life-sciences"], draft: false }));
+
+export function getEssayEntries(): EntrySummary[] {
+  const order = ["four-wall-vs-network-visibility", "one-medicine-five-systems", "a-file-can-arrive-without-the-data-arriving", "01-industry-map"];
+  return [...standaloneEssays, ...getEntries("learn").filter((entry) => entry.listed)]
+    .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 }

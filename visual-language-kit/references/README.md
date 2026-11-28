@@ -1,27 +1,21 @@
-# Reference assets
+# References
 
-These assets show the intended visual character. Attach the smallest useful set to an image-generation request.
+## Website art direction
 
-## `palette.svg`
+The redesign brief describes Systems Studio for structural composition and visual systems, Field Notes for warmth and annotation, and Visual Investigation for article pacing. Apply the resulting visual language to the publication’s verified copy, actual diagrams, and real projects. [Design language](../DESIGN-LANGUAGE.md)
 
-Use as the color reference. The top group is the core hierarchy; the lower group contains optional category accents.
+Use the running site for current desktop and mobile examples. The homepage shows the studio composition and the two reader journeys. One medicine pairs an opening explanation with its five-record map. Four-wall visibility uses a comparison and progression. The file/data essay uses a text-first opening and a timeline. Spotify shows how existing artwork can sit within the dark Lab layout.
 
-## `editorial-ecosystem-map.png`
+## Retained light artwork
 
-Use as a reference for a central ecosystem, deep navy focal node, pale grouped panels, line icons, and fine connectors.
+These assets represent earlier editorial and diagram work and illustrate drawing and composition. The token source defines the current site palette. [Runtime tokens](../tokens.json)
 
-## `editorial-mental-model.png`
+| File | Technique to study |
+| --- | --- |
+| [Pharmaceutical lifecycle](pharmaceutical-lifecycle.svg) | Linear process, phase groups, and short stage labels |
+| [Editorial ecosystem map](editorial-ecosystem-map.png) | Focal entity, actor groupings, and meaningful connectors |
+| [Editorial mental model](editorial-mental-model.png) | Structured teaching graphic and limited category color |
+| [Notebook system map](notebook-system-map.png) | Causal arrows, paper texture, and a visible feedback loop |
+| [Legacy palette](palette.svg) | Color reference for matching older light figures |
 
-Use as a reference for dense but structured teaching graphics, numbered sections, process stages, and limited category colors.
-
-## `pharmaceutical-lifecycle.svg`
-
-Use as a reference for a clean left-to-right process, modest gradients, short labels, and phase groupings.
-
-## `notebook-system-map.png`
-
-Use as a reference for hand-drawn teaching sketches, ruled paper, pastel highlights, causal arrows, and a visible feedback loop.
-
-## Reference rule
-
-Match the visual grammar, not the subject matter. Do not copy pharmaceutical terminology into an unrelated topic. Do not reproduce a reference image element-for-element unless explicitly requested.
+Existing light figures can keep their original sheet. Study their reading order and create new page-native figures in the current language. Verify labels and provenance against the publication’s actual evidence. Keep working source assets and private material outside the public tree.

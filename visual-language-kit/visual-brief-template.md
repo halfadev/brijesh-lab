@@ -24,9 +24,9 @@
 - Decisions:
 - Feedback:
 
-## Visual mode
+## Visual form
 
-[Editorial system map / Notebook explainer]
+[Editorial system map / Comparison / Timeline / Layered model / Notebook sketch]
 
 ## Composition pattern
 

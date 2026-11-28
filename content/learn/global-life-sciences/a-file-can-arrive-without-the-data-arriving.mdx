@@ -1,0 +1,196 @@
+---
+title: "You Received the File, but Can You Use the Data?"
+slug: a-file-can-arrive-without-the-data-arriving
+type: lesson
+course: global-life-sciences
+dek: "A receipt acknowledgment proves one step in a handoff. Life sciences leaders need evidence that the information became usable for the next decision."
+date: 2026-11-28
+status: published
+listed: true
+featured: false
+tags: [life-sciences, interoperability, operations]
+duration: "8 minute read"
+---
+
+“The file was received.” If your job relies on data arriving from external sources, that probably sounds like good news.
+
+However, if you’re waiting to receive a medicine shipment or resolve an invoice discrepancy, it may leave you wondering why you still can’t get your work done. The supplier has a receipt showing that the message reached your gateway. Your receiving team can’t find the shipment information in its system. You ask the supplier to send it. They tell you they already did.
+
+Both teams have a point. They’re just using “received” to mean different things.
+
+In life sciences, this can reach well beyond the integration team. Before a medicine gets to a patient, the organizations handling it may need to exchange product tracing information and check it to meet compliance requirements. The medicine and its data travel separately. A gap in either can leave the next team with a problem to resolve. We’ll come back to that with an example.
+
+When a file reaches an endpoint, one part of the job is done. There’s still the question of whether the receiving system accepted it, understood it correctly, and made the information available to the people who need it.
+
+<h2 id="what-does-received-usually-mean">What does ‘received’ usually mean?</h2>
+
+I find it useful to separate four questions.
+
+<aside class="margin-note">
+  <span class="investigation-label">Reading the checks</span>
+  <p>A system might check some of these together or in a different order, but each tells you something different.</p>
+</aside>
+
+<div class="handoff-checks">
+
+<div class="handoff-check">
+  <p class="investigation-label">01 / Transport receipt</p>
+  <h3>Did the message get there?</h3>
+
+This is transport receipt: the message reached the intended endpoint. You’d look for a message identifier, a timestamp, and an acknowledgment showing what happened at that stage. That’s useful evidence, but it doesn’t tell you whether the business application accepted the contents.
+
+The same idea applies outside a system integration. You might send a file by email or pass along a shipment update over the phone. The evidence of receipt will look different in each case. Someone saying “yes, I got it” confirms the handoff, but you still need to know whether they understood the information and can act on it.
+
+</div>
+
+<div class="handoff-check">
+  <p class="investigation-label">02 / Parsing and validation</p>
+  <h3>Could the application read and accept it?</h3>
+
+This covers parsing and validation. Can the system read the document? Does it meet the agreed rules? Look at the processing result, any validation errors, and which records were accepted or rejected. A file can pass these checks and still describe the wrong shipment.
+
+</div>
+
+<div class="handoff-check">
+  <p class="investigation-label">03 / Semantic correctness</p>
+  <h3>Does the information make sense for this transaction?</h3>
+
+This is the semantic check. Do the product identifiers, quantities, locations, and event meanings line up with the transaction you’re dealing with? A location code can be perfectly valid and still point to the wrong hospital.
+
+</div>
+
+<div class="handoff-check">
+  <p class="investigation-label">04 / Operational usefulness</p>
+  <h3>Can the team use it to do the job?</h3>
+
+This is the test that matters to the person waiting on the information. Can receiving match it to the delivery? Can the team investigating a discrepancy find the records it needs? Can accounts payable use it alongside the other information required to approve an invoice?
+
+The answer depends on the job. Data that answers a traceability question may not include the price or contract terms needed for invoice approval. And having the shipment data available doesn’t, by itself, satisfy every receiving or quality requirement.
+
+</div>
+
+</div>
+
+<details class="article-original-diagram">
+<summary>Original four-check diagram</summary>
+
+<InfographicBlock src="/images/file-arrival/four-tests.svg" alt="Four tests of a handoff: transport receipt, parsing and validation, semantic correctness, and operational usability. Passing one does not establish the next." caption="Each stage answers a different question about the handoff." width={960} height={790} />
+
+</details>
+
+<h2 id="what-the-acknowledgment-tells-you">What the acknowledgment tells you</h2>
+
+The standards themselves make some of these boundaries clear.
+
+[Take AS2, a protocol for exchanging business data. Its Message Disposition Notification, usually called an MDN, provides acknowledgment evidence. A signed receipt can also help verify message integrity. You still need to read its disposition to understand what it reports. The receipt alone doesn’t tell you that the next business process succeeded. See RFC 4130, sections 7 and 9](https://www.rfc-editor.org/rfc/rfc4130.html#section-7).
+
+[EPCIS, GS1’s standard for sharing visibility event data, offers another example. With the EPCIS 2.0 asynchronous capture interface, accepting a request starts a capture job. You then need to check the job’s result to find out whether the events were captured. See GS1 EPCIS 2.0, section 12.6.2](https://ref.gs1.org/standards/epcis/2.0.0/).
+
+AS2 receipts and EPCIS capture results are different mechanisms. The practical question in either case is the same: what, exactly, does this response confirm? That needs to be clear to both partners before anyone relies on it.
+
+<section class="investigation-section scenario-section" aria-labelledby="how-this-could-play-out-an-example">
+<p class="investigation-label">Hypothetical scenario</p>
+
+<h2 id="how-this-could-play-out-an-example">How this could play out</h2>
+
+In this hypothetical scenario, a wholesaler sends a shipment to a hospital. The shipment information is sent electronically, separately from the cartons.
+
+<ol class="scenario-timeline" role="list">
+  <li><time datetime="08:00">08:00</time><p>The hospital’s gateway acknowledges the message. The wholesaler’s dashboard marks delivery as successful.</p></li>
+  <li><time datetime="08:02">08:02</time><p>The receiving application rejects the document because a required element is missing. The error goes into an internal queue. No application-level rejection reaches the wholesaler.</p></li>
+  <li><time datetime="09:00">09:00</time><p>The cartons arrive. The receiving team looks for the serialized shipment information and can’t find it. They contact the wholesaler, who points to the 08:00 receipt.</p></li>
+</ol>
+
+You can see how the conversation gets stuck. The wholesaler is talking about delivery to the gateway. The hospital is talking about information it can use in receiving.
+
+Suppose the wholesaler fixes the missing element and the application accepts the document. The team then discovers that the shipment is linked to a different receiving location. The location identifier is valid, so the structural checks passed. It’s simply the wrong location for this delivery.
+
+Once that discrepancy is resolved, receiving can find the information and compare it with what physically arrived. The data is now available for that task. The team still has to follow its other receiving, quality, and authorization requirements.
+
+Getting here took more than a resend. Someone had to fix the document, sort out the location, and check that receiving could actually use the result. Each step needed an owner.
+
+</section>
+
+<section class="practical-questions" aria-labelledby="agree-on-what-done-looks-like">
+
+<h2 id="agree-on-what-done-looks-like">Agree on what “done” looks like</h2>
+
+An integration specification can tell you a lot about how to connect two systems and surprisingly little about when the handoff is complete.
+
+I’d start with the person responsible for the business process. What do they need to be able to do?
+
+<aside class="definition-of-done">
+  <p class="investigation-label">Definition of done · Receiving</p>
+  <p>For receiving, “done” might mean the required information has been accepted, matched to the intended receipt, and made available to the receiving team within an agreed time. Invoice reconciliation would need a different definition.</p>
+</aside>
+
+Then work through a few questions with the partner and implementation teams:
+
+- **Who sees the failure?** Both sides need a way to distinguish a delivery problem from a processing failure or a business discrepancy.
+- **How do we identify the affected work?** Keep the message identifier and the relevant shipment or transaction references available to the people investigating, with the right access controls.
+- **Who acts next?** A missing document element may belong with an integration team. A disputed quantity may need someone in operations.
+- **How long do we wait?** If a message is acknowledged but no final processing result follows, agree when someone should investigate and how it gets escalated.
+- **How do we know it’s fixed?** Check that the corrected information is available where it’s needed. A closed support ticket won’t tell you that on its own.
+
+The transport receipt remains part of the evidence. It just needs to sit alongside the results of the later checks.
+
+</section>
+
+<h2 id="try-a-failure-before-you-go-live">Try a failure before you go live</h2>
+
+It’s worth walking through what happens when the sender doesn’t know whether processing succeeded. They may send the file again. Depending on how the system handles retries, that could create duplicates, trigger another rejection, or leave people unsure which version was used.
+
+Ask the implementation team to show you a rejected message, a delayed result, and a corrected resubmission. How does the system recognize a retry? How does it handle a correction? Can someone follow the history without piecing it together from emails?
+
+If the file contains multiple records, find out whether the result applies to the whole file or only some of it.
+
+[There’s also a separate judgment to make about the product itself. FDA’s final guidance on suspect and illegitimate product recognizes that a clerical discrepancy doesn’t necessarily indicate suspect product. It recommends taking steps to resolve the error and assess the product. See section III.D](https://www.fda.gov/media/111468/download).
+
+A message status can help you investigate. It can’t make that product assessment for you; the applicable procedures still need to be followed.
+
+<h2 id="measure-how-long-people-are-waiting">Measure how long people are waiting</h2>
+
+A delivery success rate is useful for running an integration. To understand how well it supports the business, I’d also want to know:
+
+- How long does it take to get a final processing result after receipt?
+- How long before the information is available in the workflow that needs it?
+- How many exceptions remain open, how old are they, and who owns the next action?
+- How often does someone have to intervene manually to complete the handoff?
+
+Be clear about what you’re counting. Files, events, shipments, and transactions aren’t interchangeable units. A good file success rate could still hide a problem affecting an important shipment.
+
+Keep the unresolved cases in view, too. If you measure only the work that finished, you miss the cases still sitting in a queue.
+
+These are measures I’d use to understand a workflow, rather than industry benchmarks. Start with one partner and one process, get a baseline, and look at where the waiting happens.
+
+<h2 id="where-automation-can-help">Where automation can help</h2>
+
+There are useful jobs for automation here: routing a validation failure, flagging a missing processing result, or pulling together the references someone needs to investigate.
+
+AI could help summarize the history of an exception or suggest a mapping for someone to review. The person acting on that suggestion should be able to check it against the actual records. A convincing summary doesn’t resolve a disputed location or provide authority to make a regulated decision.
+
+For a leadership review, I’d start with this question:
+
+<aside class="ui-key-concept"><p>When the dashboard says “received,” what has actually happened, and who will know if the next step fails?</p></aside>
+
+Pick one rejected message and follow it through to correction and use. You’ll learn where the feedback stops, where people have to chase, and whether everyone agrees the job is finished.
+
+<section class="related-reading" aria-labelledby="related-reading">
+
+<h2 id="related-reading">Related reading</h2>
+
+[Four-wall visibility vs network visibility](/essays/four-wall-vs-network-visibility) looks at the difficulty of coordinating information across organizations. [One medicine, five systems of record](/essays/one-medicine-five-systems) looks at how several records contribute to an answer.
+
+This article zooms in on one of those handoffs: what happens between sending information and being able to use it.
+
+</section>
+
+<section class="ui-sources" aria-labelledby="sources-and-references">
+
+<h2 id="sources-and-references">Sources and references</h2>
+
+- [RFC 4130: AS2](https://www.rfc-editor.org/rfc/rfc4130.html), sections 7 and 9. Supports the discussion of receipts, disposition, and signed acknowledgment evidence. Referenced for acknowledgment scope, not current cryptographic implementation advice.
+- [GS1 EPCIS 2.0](https://ref.gs1.org/standards/epcis/2.0.0/), section 12.6.2. Describes asynchronous capture acceptance and the subsequent capture-job result.
+- [FDA: Definitions of Suspect Product and Illegitimate Product for Verification Obligations Under DSCSA](https://www.fda.gov/media/111468/download), March 2023, section III.D. Addresses clerical discrepancies and assessment of suspect or illegitimate product. This is nonbinding guidance; the article makes no claims about implementation deadlines.
+
+</section>

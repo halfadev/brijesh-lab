@@ -1,25 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { HardLink } from "@/components/HardLink";
-import { linkedinUrl, youtubeUrl } from "@/lib/site-config";
+import { author, linkedinUrl, youtubeUrl } from "@/lib/site-config";
+
+const sections = [
+  { href: "/essays", label: "Essays" },
+  { href: "/lab", label: "Lab" },
+  { href: "/contact", label: "Contact" },
+];
 
 export function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const menuToggleRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     function dismissOnOutsidePress(event: PointerEvent) {
-      if (!menuRef.current?.contains(event.target as Node)) {
-        setMenuOpen(false);
-      }
+      const menu = menuRef.current;
+      if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
     }
 
     function dismissOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
+      const menu = menuRef.current;
+      if (event.key === "Escape" && menu?.open) {
+        menu.open = false;
+        menuToggleRef.current?.focus();
       }
     }
 
@@ -32,55 +39,47 @@ export function Header() {
     };
   }, []);
 
+  function sectionLinks() {
+    return sections.map(({ href, label }) => {
+      const active = pathname === href || pathname.startsWith(`${href}/`) ||
+        (href === "/essays" && pathname.startsWith("/learn/"));
+
+      return (
+        <HardLink
+          href={href}
+          aria-current={active ? (pathname === href ? "page" : "location") : undefined}
+          key={href}
+        >
+          {label}
+        </HardLink>
+      );
+    });
+  }
+
   return (
     <header className="site-header">
-      <HardLink className="brand" href="/">
-        <span className="brand-full">Brijesh Ramakrishnan</span>
-        <span className="brand-mobile">Brijesh R.</span>
-      </HardLink>
-      <nav className="nav site-nav" aria-label="Primary navigation">
-        <HardLink href="/learn">Learn</HardLink>
-        <HardLink href="/lab">Lab</HardLink>
-        <HardLink className="nav-contact" href="/contact">
-          Contact
+      <div className="site-header-inner">
+        <HardLink className="brand" href="/" aria-current={pathname === "/" ? "page" : undefined}>
+          <span className="brand-mark" aria-hidden="true">BR<span>.</span></span>
+          <span>{author}</span>
         </HardLink>
-        <div className="mobile-menu" ref={menuRef}>
-          <button
-            ref={menuButtonRef}
-            className="mobile-menu-toggle"
-            type="button"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation-menu"
-            onClick={() => setMenuOpen((open) => !open)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                setMenuOpen((open) => !open);
-              }
-            }}
-          >
-            <span className="mobile-menu-icon" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
-          </button>
-          {menuOpen ? (
-            <div className="mobile-menu-panel" id="mobile-navigation-menu">
-              <HardLink href="/contact" onClick={() => setMenuOpen(false)}>
-                Contact
-              </HardLink>
-              <a href={linkedinUrl} onClick={() => setMenuOpen(false)}>
-                LinkedIn
-              </a>
-              <a href={youtubeUrl} onClick={() => setMenuOpen(false)}>
-                YouTube
-              </a>
+        <nav className="site-nav" aria-label="Primary navigation">
+          <div className="desktop-menu">{sectionLinks()}</div>
+          <details className="mobile-menu" ref={menuRef}>
+            <summary ref={menuToggleRef} className="mobile-menu-toggle">
+              <span>Menu</span>
+              <span className="mobile-menu-icon" aria-hidden="true"><span /><span /></span>
+            </summary>
+            <div className="mobile-menu-panel">
+              {sectionLinks()}
+              <div className="mobile-menu-social">
+                <a href={linkedinUrl}>LinkedIn</a>
+                <a href={youtubeUrl}>YouTube</a>
+              </div>
             </div>
-          ) : null}
-        </div>
-      </nav>
+          </details>
+        </nav>
+      </div>
     </header>
   );
 }

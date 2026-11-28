@@ -10,7 +10,9 @@
     "build:sites": "npm run content:build && vinext build",
     "start": "next start",
     "start:sites": "wrangler dev --config dist/server/wrangler.json",
-    "typecheck": "npm run content:build && tsc --noEmit"
+    "typecheck": "npm run content:build && tsc --noEmit",
+    "design:tokens": "node scripts/generate-design-tokens.mjs",
+    "check": "npm run design:tokens -- --check && npm run typecheck && npm run build"
   },
   "dependencies": {
     "marked": "^18.0.11",

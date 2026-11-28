@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Video = { title: string; format: string; targetLength: string; teachingSequence?: string };
 
@@ -12,6 +12,11 @@ type LessonVideoProps =
 
 export function LessonVideo({ video, placeholderTitle, placeholderText, youtubeId, title, posterSrc, className }: LessonVideoProps) {
   const [showPlayer, setShowPlayer] = useState(!posterSrc);
+  const player = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    if (posterSrc && showPlayer) player.current?.focus();
+  }, [posterSrc, showPlayer]);
 
   if (youtubeId) {
     return (
@@ -27,8 +32,7 @@ export function LessonVideo({ video, placeholderTitle, placeholderText, youtubeI
               src={posterSrc}
               alt=""
               fill
-              priority
-              sizes="(max-width: 1120px) calc(100vw - 24px), 48vw"
+              sizes="(max-width: 760px) calc(100vw - 36px), 48vw"
             />
             <span className="video-poster-play" aria-hidden="true">
               <span />
@@ -36,6 +40,7 @@ export function LessonVideo({ video, placeholderTitle, placeholderText, youtubeI
           </button>
         ) : (
           <iframe
+            ref={player}
             src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0${posterSrc ? "&autoplay=1" : ""}`}
             title={title}
             loading="lazy"

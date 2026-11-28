@@ -48,7 +48,7 @@ export function pageMetadata({
       };
 
   return {
-    title: fullTitle,
+    title,
     description,
     alternates: { canonical: url },
     openGraph,

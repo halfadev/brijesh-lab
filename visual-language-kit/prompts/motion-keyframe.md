@@ -1,4 +1,6 @@
-# Motion keyframe prompt
+# Motion keyframe prompt (legacy)
+
+This prompt documents the earlier light illustration palette. Use the [current master prompt](../COPY-PASTE-MASTER-PROMPT.md) for new website assets.
 
 ```text
 Create a clean 16:9 keyframe for an educational motion sequence about [SUBJECT]. This frame represents the moment when [EVENT OR REVEAL].

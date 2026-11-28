@@ -1,4 +1,4 @@
-import { getPublishedEntries } from "@/lib/content";
+import { getListedEntries } from "@/lib/content";
 import { author, siteDescription, siteName, siteUrl } from "@/lib/site-config";
 
 function escapeXml(value: string): string {
@@ -11,7 +11,7 @@ function escapeXml(value: string): string {
 }
 
 export function GET() {
-  const entries = getPublishedEntries();
+  const entries = getListedEntries();
 
   const items = entries
     .map((entry) => {
@@ -22,7 +22,7 @@ export function GET() {
       <title>${escapeXml(entry.title)}</title>
       <link>${url}</link>
       <guid>${url}</guid>
-      <pubDate>${pubDate}</pubDate>
+      ${entry.date ? `<pubDate>${pubDate}</pubDate>` : ""}
       <description>${escapeXml(entry.dek)}</description>
       <author>${escapeXml(author)}</author>
     </item>`;
