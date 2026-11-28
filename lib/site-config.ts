@@ -1,11 +1,6 @@
-// Set NEXT_PUBLIC_SITE_URL in the deployment environment once the site has a
-// real domain. Everything that builds absolute URLs (metadata, sitemap,
-// RSS, OG images) reads from here.
-const vercelProductionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : undefined;
-
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? vercelProductionUrl ?? "http://localhost:3000").replace(
+// Everything that builds absolute URLs (metadata, sitemap, RSS, OG images)
+// uses the public custom domain unless an environment explicitly overrides it.
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.brijeshrkrishnan.com").replace(
   /\/$/,
   "",
 );
@@ -15,7 +10,7 @@ export const author = "Brijesh Ramakrishnan";
 export const siteName = "Brijesh Ramakrishnan";
 
 export const siteDescription =
-  "Structured pharmaceutical learning and selected technology experiments by Brijesh Ramakrishnan.";
+  "Essays and experiments about life sciences, technology, AI, and complex systems by Brijesh Ramakrishnan.";
 
 export const linkedinUrl = "https://www.linkedin.com/in/brijesh-ramakrishnan-36756564/";
 

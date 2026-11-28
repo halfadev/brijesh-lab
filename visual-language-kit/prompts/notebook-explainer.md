@@ -1,4 +1,6 @@
-# Notebook explainer prompt
+# Notebook explainer prompt (legacy)
+
+This prompt documents the earlier light illustration palette. Use the [current master prompt](../COPY-PASTE-MASTER-PROMPT.md) for new website assets.
 
 ```text
 Create a 16:9 hand-drawn notebook explainer for [SUBJECT]. The single teaching point is: [TEACHING POINT].

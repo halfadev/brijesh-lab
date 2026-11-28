@@ -11,8 +11,8 @@ SUBJECT
 SINGLE TEACHING POINT
 [The one idea the viewer should understand]
 
-VISUAL MODE
-[Editorial system map / Notebook explainer]
+VISUAL FORM
+[Editorial system map / Comparison / Timeline / Layered model / Notebook sketch]
 
 CONTENT TO SHOW
 [List the actors, stages, flows, or decisions that must appear]
@@ -21,7 +21,7 @@ READING ORDER
 [Left to right / Top to bottom / Central hub outward / Circular feedback loop]
 
 DESIGN LANGUAGE
-Calm editorial clarity. Off-white or pale blue-white background. Deep navy hierarchy (#0A2D5B), body blue-gray (#304B69), primary blue accents (#1779CF), pale blue sections (#E4F3FF), and fine border blue (#B5D7F2). Generous whitespace, simple line icons, restrained rounded corners, and clear spatial relationships. Use a small amount of desaturated lavender, mint, yellow, peach, or rose only when categories need distinction.
+Follow DESIGN-LANGUAGE.md and the supplied token source or rendered example. For a dark artwork surface, use warm charcoal, warm ivory text, stone secondary text, and a small orange accent where it explains a relationship. On an approved light figure sheet, use high-contrast ink and preserve the meanings of existing colors. Use fine rules, generous space, and a clear direction of travel. Label every distinction that people need to understand.
 
 COMPOSITION
 Create one strong focal point and no more than eight major visual elements. Keep essential content within a 7.5% safe margin. Make the relationships understandable at a glance and readable on a television, laptop, or phone. Reserve clean negative space for the title at [location].

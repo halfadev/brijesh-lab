@@ -1,147 +1,69 @@
 # Design language
 
-## 1. Purpose
+## Purpose
 
-The project explains complicated systems without making them feel simplistic. Visuals should reveal structure, not merely make a page or video attractive.
+The website is Brijesh Ramakrishnan’s personal publication and research studio. Essays explain life sciences systems, operational decisions, information flows, and technology. Lab documents hands-on investigations in AI, automation, and personal technology. The homepage gives both journeys a clear entry point and makes the life sciences focus visible in its opening.
 
-The most useful recurring questions are:
+The site combines Systems Studio’s clear composition and explanatory system visuals with Field Notes’ warm dark palette, expressive serif typography, and annotated figures. Articles use the Visual Investigation approach. Brief notes sit next to the finding they help explain, and longer pieces offer direct access to sections and references.
 
-- Who participates?
-- What moves?
-- What information is required?
-- Which rules or constraints shape the outcome?
-- Where are decisions made?
-- What returns as feedback?
+## Composition
 
-## 2. Personality
+- Set the shared header on a compact horizontal rule. Give the site identity, primary sections, and current location a consistent place across routes.
+- Build the homepage around an asymmetric editorial introduction and a systems illustration that reflects the work. Use the Essays and Lab entries to show what readers can explore in each.
+- Give Essays a deliberate sequence of titles, summaries, and images when they help. Give Lab more room for a project visual and retain its identity in the investigation itself.
+- Use empty space, tonal changes, and fine rules to advance the composition. Reserve framed surfaces for meaningful groups, media, and interactive controls.
+- Put contact information and relevant publication links in a compact footer and keep the contact page direct.
 
-The visual voice is:
+## Color and surfaces
 
-- clear, not clinical
-- intelligent, not academic
-- calm, not sterile
-- approachable, not childish
-- structured, not rigid
-- handmade when useful, not messy
+| Role | Application |
+| --- | --- |
+| Warm near-black canvas | Site background and the base reading surface |
+| Charcoal surface | Figures, restrained callouts, and grouped controls |
+| Warm ivory | Headlines, prose, core interface labels |
+| Stone | Summaries, captions, secondary controls and metadata |
+| Orange | Links, focus and active signals, primary actions, and relationships in figures |
+| Warm gray line | Section divisions and tonal boundaries |
 
-## 3. Visual modes
+Use dark ink for text on a solid orange action. Use a stronger border or focus token wherever a line must distinguish a control. Off-white figure sheets support existing artwork whose lines and labels were drawn for paper. Give light source figures a deliberate frame and preserve their original palette, labels, and meaning.
 
-### Editorial system map
+Use the token source for implementation values and the accessibility guide for measured pairings. [Runtime tokens](tokens.json), [Contrast checks](ACCESSIBILITY.md)
 
-Use for ecosystem maps, process flows, comparison frames, taxonomies, course diagrams, and chapter summaries.
+Edit `tokens.json` and run `npm run design:tokens` to update the CSS custom properties that application styles consume. Keep the generated file with the token change. Run `npm run check` to verify generation and build the website. [Generated CSS](../app/design-tokens.css)
 
-Characteristics:
+## Typography and rhythm
 
-- off-white or pale blue-white background
-- deep navy title and focal object
-- white or very pale blue panels
-- fine blue-gray rules and connectors
-- rounded rectangles with modest radii
-- simple single-color line icons in soft circular fields
-- low-contrast shadows only when separation is necessary
-- strong grid and consistent alignment
+Use Newsreader for display type and editorial section headings, system sans serif for sustained reading and controls, and system monospace for short figure labels or technical notation. The site serves Newsreader locally and defines Georgia in the serif fallback stack. Set headings in sentence case with balanced wrapping. Keep uppercase letterspaced text to short labels. [Newsreader license](../app/fonts/OFL-Newsreader.txt)
 
-### Notebook explainer
+Maintain approximately 60–70 characters per prose line. Allow article figures and comparisons to expand beyond that measure when the extra space improves the explanation. Keep paragraph spacing distinct from the larger gaps between concepts. Use the site gutters and page container for alignment. Wider editorial spaces should still lead the reader back to the prose column.
 
-Use when the image should feel like a thought being worked out live, especially for narration, transitions, and intuitive mental models.
+| Type role | Scale and behavior |
+| --- | --- |
+| Homepage display | `--type-display` scales from 4.2 to 7.75 rem before narrow-layout adjustments. |
+| Page and article titles | `--type-title` uses 3.3–6.6 rem. `--type-article-title` uses 3.05–5.9 rem. |
+| Sections and subheadings | `--type-section` uses 2.35–4 rem. `--type-subheading` uses 1.55–2.25 rem. Use the heading level that matches the document outline. |
+| Reading text | `--type-body` uses 1.0625–1.1875 rem, with a line height of 1.66. |
+| Supporting text | `--type-small` is 0.875 rem and `--type-label` is 0.75 rem. Use monospace where it helps scanning. |
 
-Characteristics:
+Use the quarter-rem increments in `--space-1` through `--space-12`. `--space-gutter` scales from 1.125 to 5 rem and `--space-section` from 3.5 to 7 rem. The full editorial container is capped at `--width-page` (80 rem). Reading uses `--width-prose` (66 ch) and `--width-reading` (43.5 rem). Figure widths follow the explanatory layout and available space.
 
-- white ruled paper with a light blue horizontal grid
-- optional single pink notebook margin
-- black hand-drawn lettering and arrows
-- imperfect but deliberate spacing
-- pastel highlight shapes behind key icons
-- visible loops and causal arrows
-- one short handwritten conclusion
+## Figures and annotations
 
-The notebook mode should feel human and explanatory, not like children's clip art.
+Choose the form by the material. Use a map to show who or what connects, a comparison to expose the same fields on both sides, a sequence for events in time, and a layer model for dependencies. Label the entity and flow in plain language. Distinguish hypothetical scenarios, simplified models, public evidence, and architectural inferences in the caption or adjacent prose where appropriate.
 
-## 4. Color system
+Number a figure or section when readers can use the number to navigate, compare, or refer back. Place margin notes by the relevant paragraph or figure. Use a fine accent line only if its destination is clear. A figure’s alternative text identifies the material and describes its meaningful takeaway. Provide a nearby text equivalent for complex relationships and a full-size view where reading labels requires it.
 
-| Role | Color | Usage |
-|---|---|---|
-| Primary heading | `#0A2D5B` | Titles, focal nodes, strongest icons |
-| Body | `#304B69` | Supporting labels and descriptions |
-| Muted | `#465D79` | Secondary information |
-| Primary accent | `#1779CF` | Emphasis, numbered stages, active paths |
-| Section tint | `#E4F3FF` | Bands, grouped areas, callouts |
-| Border | `#B5D7F2` | Rules, panel outlines, connectors |
-| Page background | `#F7FAFC` | Cool editorial canvas |
-| Surface | `#FFFEFA` | Warm cards and clean content areas |
+## Desktop and mobile
 
-Supporting category colors must be light and desaturated. Suggested starting values:
+| Wide layout | Narrow layout |
+| --- | --- |
+| Homepage thesis and visual sit in an asymmetric composition | Read the thesis, section links, and figure in document order |
+| Essays can pair text and an illustration on opposing sides of an editorial row | Each entry remains a single readable block with its title and summary together |
+| An article can put an explanatory visual alongside its introduction and place notes next to the reading column | The title and summary lead the page. Notes follow their subject in the reading flow |
+| Longer articles can show a compact contents column and occasionally use a wider figure | A native contents disclosure keeps links accessible and the figure fits the viewport |
 
-- Lavender: `#E2C8F2`
-- Mint: `#CDEFD8`
-- Yellow: `#FAEAA8`
-- Peach: `#FADCC8`
-- Rose: `#F2D5DF`
-- Pale blue: `#D9ECFF`
+Test at approximately 1440, 768, 390, and 320 CSS pixels. Intermediate widths are part of the design. Maintain readable wrapping and keyboard access as columns stack.
 
-Use supporting colors to distinguish categories, not as decoration.
+## Motion
 
-## 5. Type and labels
-
-Use a modern grotesk or humanist sans serif similar to Inter, Arial, or Helvetica. Titles are heavy and compact. Body labels are regular or medium weight.
-
-For generated visuals:
-
-- prefer no text when the image model is responsible for rendering
-- keep required labels to one to three words
-- use sentence case unless a small category label needs uppercase
-- avoid paragraphs, citations, or fine print inside generated imagery
-- add exact typography in post-production whenever possible
-
-## 6. Shape and line language
-
-- Corners: 6 to 12 px at website scale, roughly 12 to 24 px at 1920 × 1080
-- Connectors: thin navy or blue lines, 2 to 4 px at 1920 × 1080
-- Icons: outlined, rounded, and visually consistent
-- Arrows: simple, direct, and used only when direction matters
-- Shadows: subtle blue-tinted separation, never floating glossy cards
-- Focal nodes: dark navy fill with white text or icon
-
-## 7. Composition patterns
-
-### Linear process
-
-Stages move left to right. Use consistent spacing and one directional path. Show phase groupings underneath if useful.
-
-### Central ecosystem
-
-One focal system sits in the center. Surround it with four to six actor groups. Connectors should show meaningful relationships rather than decorate the frame.
-
-### Layered model
-
-Stack two to four conceptual layers. Use pale background bands and a shared alignment to reveal how the layers relate.
-
-### Comparison
-
-Use two balanced fields with the same structure. Highlight the precise difference rather than adding more detail to one side.
-
-### Feedback loop
-
-Use a circular or returning connector only when the return path carries meaning. Label the returning signal, evidence, or decision.
-
-## 8. Density rules
-
-- One frame should communicate one teaching point.
-- Use four to eight major objects.
-- Use at most two hierarchy levels inside each object.
-- If the frame needs more than roughly 35 words, separate image generation from typography.
-- If more than eight relationships matter, make a sequence or progressive reveal.
-
-## 9. Things that break the language
-
-- dark technology backgrounds
-- glowing blue circuitry
-- photorealistic corporate teams
-- robots used as shorthand for AI
-- unrelated floating icons
-- isometric cities or factories without explanatory purpose
-- thick gradients and heavy shadows
-- very round pill-shaped UI controls
-- dense dashboards
-- saturated rainbow palettes
-- visual metaphors that obscure the actual mechanism
+Keep feedback short and local to the interaction. Reserve motion for communicating a state change, and honor reduced-motion preferences. Content is visible on first paint. Video requires an explicit play action.

@@ -9,6 +9,7 @@ tags: [spotify, recommendation-systems, machine-learning, generative-ai, embeddi
 featured: true
 category: Research / Technology Explainer
 youtubeId: N4xZlFaCkiA
+thumbnail: /images/thumbnails/spotify-daylist-thumbnail.jpg
 ---
 
 Spotify can give you a playlist called something like *indie sleaze fluorescent afternoon* and, somehow, it can feel weirdly right.
@@ -25,7 +26,7 @@ The question is not only **Who are you?** It is **Which version of you is listen
 
 </KeyConcept>
 
-## Start with what Daylist actually claims to do
+<h2 id="start-with-what-daylist-actually-claims-to-do">Start with what Daylist actually claims to do</h2>
 
 Spotify launched Daylist in 2023 as an ever-changing playlist built around a simple observation: our listening preferences shift throughout the day. Spotify says the playlist brings together the niche music and microgenres a listener tends to play at particular times and on particular days of the week. It updates repeatedly, changing both its tracks and its famously strange title.
 
@@ -35,7 +36,7 @@ Musical taste is relatively stable at a high level, while immediate intent chang
 
 Spotify's research supports this broader idea. In its work on contextual and sequential user embeddings, recent listening and session context—including time of day and device type—helped predict what a listener would play next. The same person can occupy meaningfully different musical contexts.
 
-## Step 1: Represent the listener
+<h2 id="step-1-represent-the-listener">Step 1: Represent the listener</h2>
 
 Spotify does not experience music or taste like a person does. A recommendation system has to turn messy behavior into something a machine can operate on.
 
@@ -51,7 +52,7 @@ Spotify's contextual-embedding research models a listener as a long-term prefere
 
 More recent Spotify work has described reusable, high-dimensional listener representations that support multiple downstream tasks. That does not prove Daylist uses those exact models. It does show that durable preference and short-term context can coexist inside the recommendation stack.
 
-## Step 2: Retrieve first, rank second
+<h2 id="step-2-retrieve-first-rank-second">Step 2: Retrieve first, rank second</h2>
 
 A useful representation does not solve the scale problem. Spotify still has millions of possible tracks, and it would be too expensive to deeply evaluate every one of them each time a recommendation is needed.
 
@@ -67,7 +68,7 @@ Spotify's contextual-embedding research describes approximate nearest-neighbor s
 
 **Full catalog → retrieval → candidate set → ranking → recommendations**
 
-## Step 3: Decide what “best” means
+<h2 id="step-3-decide-what-best-means">Step 3: Decide what “best” means</h2>
 
 Suppose the system has two plausible songs. One is familiar and safe. The other is new and could become your next favorite. Which is the better recommendation?
 
@@ -85,7 +86,7 @@ Recommendation is not only a prediction problem. It is also a product-design pro
 
 <InfographicBlock src="/images/lab/spotify-daylist/humans-define-the-objective.png" alt="Diagram showing product and machine-learning teams choosing recommendation goals and trade-offs that shape model behavior" caption="The same ranking machinery can produce very different experiences depending on the goals and trade-offs selected by people." width={1672} height={941} />
 
-## So where does generative AI fit?
+<h2 id="so-where-does-generative-ai-fit">So where does generative AI fit?</h2>
 
 It is tempting to assume that Daylist's quirky names mean a large language model generates the entire experience. There is no public evidence establishing that. Daylist launched in 2023, and Spotify has not published its exact implementation.
 
@@ -119,7 +120,7 @@ The upstream generation happens offline. Completed shelves become additional can
 
 This is an important pattern. Generative AI can enter one part of a recommendation pipeline without replacing the rest of it.
 
-## Does this explain Daylist?
+<h2 id="does-this-explain-daylist">Does this explain Daylist?</h2>
 
 No—and the distinction matters.
 
@@ -129,13 +130,12 @@ What the research does establish is that the ideas in this walkthrough are not a
 
 The responsible conclusion is not *this is how Daylist works*. It is that this is the technical vocabulary that helps us understand how a product like Daylist can exist—and where Spotify's recommendation architecture may be heading.
 
-<KeyConcept>
+<aside class="margin-note">
+  <span class="investigation-label">Research note</span>
+  <p>The diagrams on this page are conceptual reconstructions informed by Spotify's published work, not confirmed diagrams of Daylist's production architecture.</p>
+</aside>
 
-**Research note.** The diagrams on this page are conceptual reconstructions informed by Spotify's published work, not confirmed diagrams of Daylist's production architecture.
-
-</KeyConcept>
-
-## The mental model to keep
+<h2 id="the-mental-model-to-keep">The mental model to keep</h2>
 
 A personalized product is not one prediction. It is a loop:
 

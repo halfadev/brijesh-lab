@@ -1,4 +1,6 @@
-# Process flow prompt
+# Process flow prompt (legacy)
+
+This prompt documents the earlier light illustration palette. Use the [current master prompt](../COPY-PASTE-MASTER-PROMPT.md) for new website assets.
 
 ```text
 Create a 16:9 educational process visual showing [PROCESS] from [START] to [END]. Use [NUMBER] clearly separated stages in a left-to-right reading order: [STAGES].

@@ -1,4 +1,6 @@
-# Concept illustration prompt
+# Concept illustration prompt (legacy)
+
+This prompt documents the earlier light illustration palette. Use the [current master prompt](../COPY-PASTE-MASTER-PROMPT.md) for new website assets.
 
 ```text
 Create a minimal editorial concept illustration for this idea: [CONCEPT]. The viewer should understand: [TEACHING POINT].

@@ -1,4 +1,6 @@
-# System map prompt
+# System map prompt (legacy)
+
+This prompt documents the earlier light illustration palette. Use the [current master prompt](../COPY-PASTE-MASTER-PROMPT.md) for new website assets.
 
 ```text
 Create a 16:9 editorial system map that explains [SYSTEM]. The single teaching point is: [TEACHING POINT].

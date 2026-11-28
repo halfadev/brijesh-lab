@@ -2,9 +2,61 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { Eyebrow } from "@/components/ui/LayoutPrimitives";
 import { HardLink } from "@/components/HardLink";
+import type { ArticleContentsItem } from "@/lib/article-contents";
 
-export function ArticleHeader({ eyebrow, title, dek, meta, className }: { eyebrow: string; title: string; dek?: string; meta?: string; className?: string }) {
-  return <header className={["ui-article-header", className].filter(Boolean).join(" ")}><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1>{dek ? <p className="ui-article-dek">{dek}</p> : null}{meta ? <p className="ui-article-meta">{meta}</p> : null}</header>;
+type ArticleHeaderProps = {
+  eyebrow: string;
+  title: string;
+  dek?: string;
+  meta?: ReactNode;
+  visual?: ReactNode;
+  className?: string;
+};
+
+export function ArticleHeader({ eyebrow, title, dek, meta, visual, className }: ArticleHeaderProps) {
+  return (
+    <header className={["ui-article-header", visual && "ui-article-header-split", className].filter(Boolean).join(" ")}>
+      <div>
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <h1>{title}</h1>
+        {dek ? <p className="ui-article-dek">{dek}</p> : null}
+        {meta ? <p className="ui-article-meta">{meta}</p> : null}
+      </div>
+      {visual ? <div className="ui-article-hero-visual">{visual}</div> : null}
+    </header>
+  );
+}
+
+export function ArticleContents({ items }: { items: ArticleContentsItem[] }) {
+  const links = (
+    <ol>
+      {items.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
+    </ol>
+  );
+
+  return (
+    <div className="article-contents">
+      <nav className="article-contents-desktop" aria-label="On this page">
+        <Eyebrow>On this page</Eyebrow>
+        {links}
+      </nav>
+      <details className="article-contents-mobile">
+        <summary>On this page</summary>
+        <nav aria-label="On this page">{links}</nav>
+      </details>
+    </div>
+  );
+}
+
+export function ArticleReadingLayout({ children, contents }: { children: ReactNode; contents: ArticleContentsItem[] }) {
+  if (contents.length < 4) return <div className="article-reading-simple">{children}</div>;
+
+  return (
+    <div className="article-reading">
+      <ArticleContents items={contents} />
+      <div className="article-reading-content">{children}</div>
+    </div>
+  );
 }
 
 export function ArticleBody({ children, className }: { children: ReactNode; className?: string }) {
