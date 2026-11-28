@@ -6,11 +6,11 @@ import { useEffect, useRef, useState } from "react";
 type Video = { title: string; format: string; targetLength: string; teachingSequence?: string };
 
 type LessonVideoProps =
-  | { video: Video; placeholderTitle?: never; placeholderText?: never; youtubeId?: never; title?: never; posterSrc?: never; className?: string }
-  | { video?: never; placeholderTitle: string; placeholderText?: string; youtubeId?: never; title?: never; posterSrc?: never; className?: string }
-  | { video?: never; placeholderTitle?: never; placeholderText?: never; youtubeId: string; title: string; posterSrc?: string; className?: string };
+  | { video: Video; placeholderTitle?: never; placeholderText?: never; youtubeId?: never; title?: never; posterSrc?: never; className?: string; autoplayOnClick?: boolean }
+  | { video?: never; placeholderTitle: string; placeholderText?: string; youtubeId?: never; title?: never; posterSrc?: never; className?: string; autoplayOnClick?: boolean }
+  | { video?: never; placeholderTitle?: never; placeholderText?: never; youtubeId: string; title: string; posterSrc?: string; className?: string; autoplayOnClick?: boolean };
 
-export function LessonVideo({ video, placeholderTitle, placeholderText, youtubeId, title, posterSrc, className }: LessonVideoProps) {
+export function LessonVideo({ video, placeholderTitle, placeholderText, youtubeId, title, posterSrc, className, autoplayOnClick = true }: LessonVideoProps) {
   const [showPlayer, setShowPlayer] = useState(!posterSrc);
   const player = useRef<HTMLIFrameElement>(null);
 
@@ -41,7 +41,7 @@ export function LessonVideo({ video, placeholderTitle, placeholderText, youtubeI
         ) : (
           <iframe
             ref={player}
-            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0${posterSrc ? "&autoplay=1" : ""}`}
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0&playsinline=1${posterSrc && autoplayOnClick ? "&autoplay=1" : ""}`}
             title={title}
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"

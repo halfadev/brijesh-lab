@@ -8,9 +8,9 @@ import { getFeaturedEntries } from "@/lib/content";
 import { calendlyUrl } from "@/lib/site-config";
 
 const welcomeVideo = {
-  youtubeId: "jrFZoEQb5MA",
-  title: "Welcome to My Lab — Brijesh Ramakrishnan",
-  posterSrc: "/images/welcome-to-my-lab-thumbnail.png",
+  youtubeId: "YiXYxSv9gAA",
+  title: "Introduction — Brijesh Ramakrishnan",
+  posterSrc: "/images/intro-YiXYxSv9gAA.jpg",
 };
 
 export default function Home() {
@@ -24,7 +24,12 @@ export default function Home() {
           <p>Life sciences. AI. Technology. Business. Everyday products. Science. History.</p>
           <p>This is my personal publication and lab, where I explore interesting questions and share what I find.</p>
         </div>
-        <RecordMap />
+        <LessonVideo
+          youtubeId={welcomeVideo.youtubeId}
+          title={welcomeVideo.title}
+          posterSrc={welcomeVideo.posterSrc}
+          autoplayOnClick={false}
+        />
       </section>
 
       <nav className="studio-journeys" aria-label="Explore the publication">
@@ -54,15 +59,11 @@ export default function Home() {
 
       <section className="studio-welcome" aria-labelledby="studio-welcome-title">
         <div>
-          <h2 id="studio-welcome-title" className="section-title">Welcome to my lab.</h2>
-          <p>If something makes me wonder “how does that actually work?”, there’s a good chance I’ll pull it apart.</p>
-          <p>I hope you learn something new today!</p>
+          <Eyebrow>SYSTEMS THINKING</Eyebrow>
+          <h2 id="studio-welcome-title" className="section-title">Everything is part of a bigger system.</h2>
+          <p>Looking beneath the surface to understand how things connect.</p>
         </div>
-        <LessonVideo
-          youtubeId={welcomeVideo.youtubeId}
-          title={welcomeVideo.title}
-          posterSrc={welcomeVideo.posterSrc}
-        />
+        <RecordMap />
       </section>
 
       <section className="home-learning" aria-labelledby="home-learning-title">
